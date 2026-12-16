@@ -29,7 +29,7 @@ before working inside it:
 | `lemaitre.initial_data.conformally_flat_puncture` | `LM-initial-data/LMID-conformally-flat-puncture/AGENTS.md` |
 | `lemaitre.initial_data.curved_puncture` | `LM-initial-data/LMID-curved-puncture/AGENTS.md` |
 | `lemaitre.initial_data.radiative_puncture` | `LM-initial-data/LMID-radiative-puncture/AGENTS.md` |
-| `lemaitre.initial_data.pm_history_puncture` | `LM-initial-data/LMID-pm-history-puncture/AGENTS.md` (not in the install loop below: it needs only the core and the umbrella, so install it after `LM-initial-data`, editable, compat, `--no-deps`) |
+| `lemaitre.initial_data.pm_history_puncture` | `LM-initial-data/LMID-pm-history-puncture/AGENTS.md` (not in the install loop below: it depends on the curved and radiative leaves, so install it after `LMID-radiative-puncture`, editable, compat, `--no-deps`) |
 | `lemaitre.neural.puncture_field` | `LM-neural/LMN-puncture-field/AGENTS.md` |
 | `lemaitre.causal.raytrace` | `LM-causal/LMC-raytrace/AGENTS.md` |
 
