@@ -32,3 +32,7 @@
 	path = LM-causal
 	url = ../LM-causal.git
 	update = none
+[submodule "LM-codec"]
+	path = LM-codec
+	url = ../LM-codec.git
+	update = none

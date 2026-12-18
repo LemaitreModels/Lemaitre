@@ -31,9 +31,10 @@ before working inside it:
 | `lemaitre.initial_data.radiative_puncture` | `LM-initial-data/LMID-radiative-puncture/AGENTS.md` |
 | `lemaitre.initial_data.pm_history_puncture` | `LM-initial-data/LMID-pm-history-puncture/AGENTS.md` (not in the install loop below: it depends on the curved and radiative leaves, so install it after `LMID-radiative-puncture`, editable, compat, `--no-deps`) |
 | `lemaitre.neural.puncture_field` | `LM-neural/LMN-puncture-field/AGENTS.md` |
+| `lemaitre.codec.constraint_projection` | `LM-codec/LMCD-constraint-projection/AGENTS.md` |
 | `lemaitre.causal.raytrace` | `LM-causal/LMC-raytrace/AGENTS.md` |
 
-The umbrellas (`LM-initial-data`, `LM-inspiral`, `LM-neural`) ship only a namespace
+The umbrellas (`LM-initial-data`, `LM-inspiral`, `LM-neural`, `LM-codec`) ship only a namespace
 `__init__.py`, and `LM-ringdown`, `LM-tensor`, `LM-observe` and `LM-causal` no umbrella code, so none of them
 has a file of its own; this one covers them. `LM-observe`'s leaf is deliberately outside
 the namespace: it uses only public waveform models and data and never imports `lemaitre`.
@@ -95,7 +96,7 @@ and pass without ever executing the source you edited. Before trusting a result,
 check `python -c "import lemaitre; print(lemaitre.__file__)"` points where you
 expect — and install the whole family from one clone.
 
-**Install: all eight distributions, editable, in dependency order.**
+**Install: all ten distributions, editable, in dependency order.**
 
 ```bash
 for d in . LM-initial-data \
@@ -104,7 +105,9 @@ for d in . LM-initial-data \
          LM-initial-data/LMID-radiative-puncture \
          LM-inspiral \
          LM-neural \
-         LM-neural/LMN-puncture-field ; do
+         LM-neural/LMN-puncture-field \
+         LM-codec \
+         LM-codec/LMCD-constraint-projection ; do
   python -m pip install -e "$d" --config-settings editable_mode=compat --no-deps
 done
 ```
